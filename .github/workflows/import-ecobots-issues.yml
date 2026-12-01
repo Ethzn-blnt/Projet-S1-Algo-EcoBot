@@ -1,0 +1,47 @@
+name: Importer les 68 tâches EcoBots
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Aperçu sans création (true) / Créer les issues (false)"
+        type: boolean
+        required: true
+        default: true
+      github_matheo:
+        description: "Identifiant GitHub de Mathéo (facultatif)"
+        type: string
+        required: false
+      github_ambroise:
+        description: "Identifiant GitHub d’Ambroise (facultatif)"
+        type: string
+        required: false
+      github_jenushanth:
+        description: "Identifiant GitHub de Jénushanth (facultatif)"
+        type: string
+        required: false
+      github_ethan:
+        description: "Identifiant GitHub d’Ethan (facultatif)"
+        type: string
+        required: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Importer les tâches sur GitHub Issues
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          GH_MATHEO: ${{ inputs.github_matheo }}
+          GH_AMBROISE: ${{ inputs.github_ambroise }}
+          GH_JENUSHANTH: ${{ inputs.github_jenushanth }}
+          GH_ETHAN: ${{ inputs.github_ethan }}
+        run: python3 scripts/import_ecobots.py

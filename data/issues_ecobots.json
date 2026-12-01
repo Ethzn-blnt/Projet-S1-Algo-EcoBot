@@ -1,0 +1,886 @@
+[
+  {
+    "id": "M1-01",
+    "title": "[M1-01] Valider la structure de la grille",
+    "body": "**Responsable prévu :** Mathéo\n**Échéance prévisionnelle :** 02/12/2026\n**Module :** simulation\n\n### Travail à réaliser\nFixer dimensions, convention ligne/colonne et codage des cases avec toute l’équipe.\n\n### Critère de validation\n- [ ] Une grille de référence et les conventions sont écrites et validées.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "matheo",
+    "owner_name": "Mathéo",
+    "due_date": "2026-12-02",
+    "labels": [
+      "equipe:matheo",
+      "module:simulation",
+      "phase:conception"
+    ]
+  },
+  {
+    "id": "M1-02",
+    "title": "[M1-02] Créer les types de données communs",
+    "body": "**Responsable prévu :** Mathéo\n**Échéance prévisionnelle :** 03/12/2026\n**Module :** simulation\n\n### Travail à réaliser\nDéfinir types.h : réserve, nature et état des déchets, coordonnées, drone, robot et compteurs. Faire relire par les 3 autres.\n\n### Critère de validation\n- [ ] Les 4 modules utilisent les mêmes types et champs.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "matheo",
+    "owner_name": "Mathéo",
+    "due_date": "2026-12-03",
+    "labels": [
+      "equipe:matheo",
+      "module:simulation",
+      "phase:conception"
+    ]
+  },
+  {
+    "id": "M1-03",
+    "title": "[M1-03] Déclarer les fonctions de simulation",
+    "body": "**Responsable prévu :** Mathéo\n**Échéance prévisionnelle :** 03/12/2026\n**Module :** simulation\n\n### Travail à réaliser\nÉcrire simulation.h : initialiser, consulter cases, tester cases libres, créer un déchet et gérer les compteurs.\n\n### Critère de validation\n- [ ] Les prototypes sont connus et validés par les 4 membres.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "matheo",
+    "owner_name": "Mathéo",
+    "due_date": "2026-12-03",
+    "labels": [
+      "equipe:matheo",
+      "module:simulation",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M1-04",
+    "title": "[M1-04] Initialiser la grille et ses obstacles",
+    "body": "**Responsable prévu :** Mathéo\n**Échéance prévisionnelle :** 04/12/2026\n**Module :** simulation\n\n### Travail à réaliser\nCréer une grille rectangulaire avec cases libres, obstacles infranchissables et centre de collecte.\n\n### Critère de validation\n- [ ] Une carte valide est générée et vérifiable.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "matheo",
+    "owner_name": "Mathéo",
+    "due_date": "2026-12-04",
+    "labels": [
+      "equipe:matheo",
+      "module:simulation",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M1-05",
+    "title": "[M1-05] Positionner les deux engins",
+    "body": "**Responsable prévu :** Mathéo\n**Échéance prévisionnelle :** 04/12/2026\n**Module :** simulation\n\n### Travail à réaliser\nChoisir des positions initiales autorisées pour le drone et le robot et initialiser leurs états.\n\n### Critère de validation\n- [ ] Les engins ne démarrent ni hors grille ni sur un obstacle.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "matheo",
+    "owner_name": "Mathéo",
+    "due_date": "2026-12-04",
+    "labels": [
+      "equipe:matheo",
+      "module:simulation",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M1-06",
+    "title": "[M1-06] Créer les déchets initiaux",
+    "body": "**Responsable prévu :** Mathéo\n**Échéance prévisionnelle :** 05/12/2026\n**Module :** simulation\n\n### Travail à réaliser\nAjouter des déchets initiaux sur des cases libres sans collision avec les objets incompatibles.\n\n### Critère de validation\n- [ ] Les déchets initiaux existent dans les données et restent cachés avant détection.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "matheo",
+    "owner_name": "Mathéo",
+    "due_date": "2026-12-05",
+    "labels": [
+      "equipe:matheo",
+      "module:simulation",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M1-07",
+    "title": "[M1-07] Coder le tirage aléatoire de 1 sur 3",
+    "body": "**Responsable prévu :** Mathéo\n**Échéance prévisionnelle :** 05/12/2026\n**Module :** simulation\n\n### Travail à réaliser\nÉcrire une fonction de tirage appelée uniquement après un déplacement réussi du drone ou du robot.\n\n### Critère de validation\n- [ ] Un mouvement bloqué ou une touche de sélection ne déclenche aucun tirage.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "matheo",
+    "owner_name": "Mathéo",
+    "due_date": "2026-12-05",
+    "labels": [
+      "equipe:matheo",
+      "module:simulation",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M1-08",
+    "title": "[M1-08] Trouver une case disponible pour un nouveau déchet",
+    "body": "**Responsable prévu :** Mathéo\n**Échéance prévisionnelle :** 06/12/2026\n**Module :** simulation\n\n### Travail à réaliser\nSélectionner une case autorisée de manière aléatoire et gérer une carte sans case disponible.\n\n### Critère de validation\n- [ ] Aucun déchet n’écrase un obstacle, un centre ou un déchet existant ; pas de boucle infinie.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "matheo",
+    "owner_name": "Mathéo",
+    "due_date": "2026-12-06",
+    "labels": [
+      "equipe:matheo",
+      "module:simulation",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M1-09",
+    "title": "[M1-09] Gérer le cycle de vie des déchets",
+    "body": "**Responsable prévu :** Mathéo\n**Échéance prévisionnelle :** 06/12/2026\n**Module :** simulation\n\n### Travail à réaliser\nDistinguer caché, détecté, ramassé et déposé dans les données partagées.\n\n### Critère de validation\n- [ ] Les changements d’état sont cohérents entre drone, robot et affichage.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "matheo",
+    "owner_name": "Mathéo",
+    "due_date": "2026-12-06",
+    "labels": [
+      "equipe:matheo",
+      "module:simulation",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M1-10",
+    "title": "[M1-10] Exposer les données de la réserve aux autres modules",
+    "body": "**Responsable prévu :** Mathéo\n**Échéance prévisionnelle :** 07/12/2026\n**Module :** simulation\n\n### Travail à réaliser\nFournir accès contrôlé à la grille, aux positions, aux états et aux compteurs via les fonctions prévues.\n\n### Critère de validation\n- [ ] Drone, robot et affichage accèdent aux mêmes informations sans les recréer.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "matheo",
+    "owner_name": "Mathéo",
+    "due_date": "2026-12-07",
+    "labels": [
+      "equipe:matheo",
+      "module:simulation",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M1-11",
+    "title": "[M1-11] Tester la grille et les déchets",
+    "body": "**Responsable prévu :** Mathéo\n**Échéance prévisionnelle :** 07/12/2026\n**Module :** simulation\n\n### Travail à réaliser\nTester initialisation, positions, génération initiale, 1/3, collisions et cas de réserve pleine.\n\n### Critère de validation\n- [ ] Tests documentés et corrigés.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "matheo",
+    "owner_name": "Mathéo",
+    "due_date": "2026-12-07",
+    "labels": [
+      "equipe:matheo",
+      "module:simulation",
+      "phase:tests"
+    ]
+  },
+  {
+    "id": "M1-12",
+    "title": "[M1-12] Extension : générer la réserve aléatoirement",
+    "body": "**Responsable prévu :** Mathéo\n**Échéance prévisionnelle :** 09/12/2026\n**Module :** simulation\n\n### Travail à réaliser\nProposer un placement aléatoire des obstacles et du centre tout en gardant des zones accessibles et des points de départ valides.\n\n### Critère de validation\n- [ ] Au moins plusieurs réserves différentes sont générées et restent jouables.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "matheo",
+    "owner_name": "Mathéo",
+    "due_date": "2026-12-09",
+    "labels": [
+      "equipe:matheo",
+      "module:simulation",
+      "phase:extension"
+    ]
+  },
+  {
+    "id": "M1-13",
+    "title": "[M1-13] Tester l’extension de génération aléatoire",
+    "body": "**Responsable prévu :** Mathéo\n**Échéance prévisionnelle :** 10/12/2026\n**Module :** simulation\n\n### Travail à réaliser\nRépéter la génération ; vérifier obstacles, centre, positions de départ et chemin praticable selon vos règles.\n\n### Critère de validation\n- [ ] Les tests ne montrent pas de configuration bloquante connue.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "matheo",
+    "owner_name": "Mathéo",
+    "due_date": "2026-12-10",
+    "labels": [
+      "equipe:matheo",
+      "module:simulation",
+      "phase:tests"
+    ]
+  },
+  {
+    "id": "M1-14",
+    "title": "[M1-14] Participer aux tests de scénario global",
+    "body": "**Responsable prévu :** Mathéo\n**Échéance prévisionnelle :** 10/12/2026\n**Module :** simulation\n\n### Travail à réaliser\nVérifier la cohérence de la réserve pendant un cycle complet détection → ramassage → dépôt.\n\n### Critère de validation\n- [ ] Un scénario complet fonctionne avec la structure commune.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "matheo",
+    "owner_name": "Mathéo",
+    "due_date": "2026-12-10",
+    "labels": [
+      "equipe:matheo",
+      "module:simulation",
+      "phase:tests"
+    ]
+  },
+  {
+    "id": "M1-15",
+    "title": "[M1-15] Rédiger la partie simulation du rapport",
+    "body": "**Responsable prévu :** Mathéo\n**Échéance prévisionnelle :** 12/12/2026\n**Module :** simulation\n\n### Travail à réaliser\nPrésenter types C, règles d’apparition, extension, difficultés et captures de tests.\n\n### Critère de validation\n- [ ] Section prête à intégrer au rapport et sources notées.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "matheo",
+    "owner_name": "Mathéo",
+    "due_date": "2026-12-12",
+    "labels": [
+      "equipe:matheo",
+      "module:simulation",
+      "phase:rapport"
+    ]
+  },
+  {
+    "id": "M1-16",
+    "title": "[M1-16] Préparer la présentation orale de la réserve",
+    "body": "**Responsable prévu :** Mathéo\n**Échéance prévisionnelle :** 03/01/2027\n**Module :** simulation\n\n### Travail à réaliser\nExpliquer architecture des données, génération et tests avec exemples.\n\n### Critère de validation\n- [ ] Démonstration et réponses possibles aux questions du jury préparées.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "matheo",
+    "owner_name": "Mathéo",
+    "due_date": "2027-01-03",
+    "labels": [
+      "equipe:matheo",
+      "module:simulation",
+      "phase:soutenance"
+    ]
+  },
+  {
+    "id": "M2-01",
+    "title": "[M2-01] Valider les prototypes du module drone",
+    "body": "**Responsable prévu :** Ambroise\n**Échéance prévisionnelle :** 03/12/2026\n**Module :** drone\n\n### Travail à réaliser\nDéfinir drone.h et les paramètres des fonctions de déplacement et de détection avec Mathéo et Ethan.\n\n### Critère de validation\n- [ ] Prototypes utilisés sans adaptation par les autres modules.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ambroise",
+    "owner_name": "Ambroise",
+    "due_date": "2026-12-03",
+    "labels": [
+      "equipe:ambroise",
+      "module:drone",
+      "phase:conception"
+    ]
+  },
+  {
+    "id": "M2-02",
+    "title": "[M2-02] Traduire une direction en déplacement",
+    "body": "**Responsable prévu :** Ambroise\n**Échéance prévisionnelle :** 04/12/2026\n**Module :** drone\n\n### Travail à réaliser\nImplémenter déplacement haut, bas, gauche, droite selon la convention de grille, sans lire directement le clavier.\n\n### Critère de validation\n- [ ] Chaque direction correspond au bon changement de ligne/colonne.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ambroise",
+    "owner_name": "Ambroise",
+    "due_date": "2026-12-04",
+    "labels": [
+      "equipe:ambroise",
+      "module:drone",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M2-03",
+    "title": "[M2-03] Bloquer les obstacles et sorties de carte",
+    "body": "**Responsable prévu :** Ambroise\n**Échéance prévisionnelle :** 04/12/2026\n**Module :** drone\n\n### Travail à réaliser\nVérifier bornes et obstacles avant tout mouvement du drone.\n\n### Critère de validation\n- [ ] Aucun mouvement interdit ne modifie la position.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ambroise",
+    "owner_name": "Ambroise",
+    "due_date": "2026-12-04",
+    "labels": [
+      "equipe:ambroise",
+      "module:drone",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M2-04",
+    "title": "[M2-04] Mettre à jour la position du drone",
+    "body": "**Responsable prévu :** Ambroise\n**Échéance prévisionnelle :** 05/12/2026\n**Module :** drone\n\n### Travail à réaliser\nEffectuer une seule mise à jour par déplacement valide et renvoyer succès ou échec.\n\n### Critère de validation\n- [ ] main.c peut savoir si le déplacement a réussi.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ambroise",
+    "owner_name": "Ambroise",
+    "due_date": "2026-12-05",
+    "labels": [
+      "equipe:ambroise",
+      "module:drone",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M2-05",
+    "title": "[M2-05] Parcourir la zone de détection 3 par 3",
+    "body": "**Responsable prévu :** Ambroise\n**Échéance prévisionnelle :** 05/12/2026\n**Module :** drone\n\n### Travail à réaliser\nInspecter la case du drone et ses huit cases voisines.\n\n### Critère de validation\n- [ ] Chaque case voisine valide est examinée.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ambroise",
+    "owner_name": "Ambroise",
+    "due_date": "2026-12-05",
+    "labels": [
+      "equipe:ambroise",
+      "module:drone",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M2-06",
+    "title": "[M2-06] Gérer la détection sur les bords",
+    "body": "**Responsable prévu :** Ambroise\n**Échéance prévisionnelle :** 06/12/2026\n**Module :** drone\n\n### Travail à réaliser\nÉcarter les coordonnées hors grille dans le parcours des neuf cases.\n\n### Critère de validation\n- [ ] Aucune lecture mémoire hors limites au bord ou au coin.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ambroise",
+    "owner_name": "Ambroise",
+    "due_date": "2026-12-06",
+    "labels": [
+      "equipe:ambroise",
+      "module:drone",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M2-07",
+    "title": "[M2-07] Révéler les déchets détectés",
+    "body": "**Responsable prévu :** Ambroise\n**Échéance prévisionnelle :** 06/12/2026\n**Module :** drone\n\n### Travail à réaliser\nModifier l’état du déchet et mémoriser sa position dans les données communes.\n\n### Critère de validation\n- [ ] Le déchet devient visible et récupérable par le robot.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ambroise",
+    "owner_name": "Ambroise",
+    "due_date": "2026-12-06",
+    "labels": [
+      "equipe:ambroise",
+      "module:drone",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M2-08",
+    "title": "[M2-08] Éviter le double comptage des détections",
+    "body": "**Responsable prévu :** Ambroise\n**Échéance prévisionnelle :** 06/12/2026\n**Module :** drone\n\n### Travail à réaliser\nNe compter une découverte qu’une fois même si le drone revient près du même déchet.\n\n### Critère de validation\n- [ ] Le compteur de détections reste cohérent.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ambroise",
+    "owner_name": "Ambroise",
+    "due_date": "2026-12-06",
+    "labels": [
+      "equipe:ambroise",
+      "module:drone",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M2-09",
+    "title": "[M2-09] Détecter après initialisation et apparition",
+    "body": "**Responsable prévu :** Ambroise\n**Échéance prévisionnelle :** 07/12/2026\n**Module :** drone\n\n### Travail à réaliser\nRendre la fonction de détection appelable au départ, après un mouvement et après génération d’un nouveau déchet.\n\n### Critère de validation\n- [ ] Un déchet nouveau dans la zone est détecté au bon moment.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ambroise",
+    "owner_name": "Ambroise",
+    "due_date": "2026-12-07",
+    "labels": [
+      "equipe:ambroise",
+      "module:drone",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M2-10",
+    "title": "[M2-10] Tester les déplacements du drone",
+    "body": "**Responsable prévu :** Ambroise\n**Échéance prévisionnelle :** 07/12/2026\n**Module :** drone\n\n### Travail à réaliser\nTester ZQSD, obstacles et limites de grille.\n\n### Critère de validation\n- [ ] Les résultats attendus correspondent aux positions obtenues.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ambroise",
+    "owner_name": "Ambroise",
+    "due_date": "2026-12-07",
+    "labels": [
+      "equipe:ambroise",
+      "module:drone",
+      "phase:tests"
+    ]
+  },
+  {
+    "id": "M2-11",
+    "title": "[M2-11] Tester les neuf cases de détection",
+    "body": "**Responsable prévu :** Ambroise\n**Échéance prévisionnelle :** 08/12/2026\n**Module :** drone\n\n### Travail à réaliser\nTester centre, diagonales, bords, coins, absence de déchet et déchet déjà détecté.\n\n### Critère de validation\n- [ ] Tous les cas de détection passent.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ambroise",
+    "owner_name": "Ambroise",
+    "due_date": "2026-12-08",
+    "labels": [
+      "equipe:ambroise",
+      "module:drone",
+      "phase:tests"
+    ]
+  },
+  {
+    "id": "M2-12",
+    "title": "[M2-12] Extension : créer plusieurs types de déchets",
+    "body": "**Responsable prévu :** Ambroise\n**Échéance prévisionnelle :** 09/12/2026\n**Module :** drone\n\n### Travail à réaliser\nAjouter des catégories de déchets compatibles avec les données communes (ex. plastique, papier, verre).\n\n### Critère de validation\n- [ ] Chaque déchet possède un type conservé pendant la simulation.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ambroise",
+    "owner_name": "Ambroise",
+    "due_date": "2026-12-09",
+    "labels": [
+      "equipe:ambroise",
+      "module:drone",
+      "phase:extension"
+    ]
+  },
+  {
+    "id": "M2-13",
+    "title": "[M2-13] Extension : compter les types détectés",
+    "body": "**Responsable prévu :** Ambroise\n**Échéance prévisionnelle :** 10/12/2026\n**Module :** drone\n\n### Travail à réaliser\nCalculer statistiques de déchets détectés, sans double comptage, et fournir un accès à Ethan.\n\n### Critère de validation\n- [ ] Statistiques cohérentes et consultables pour l’affichage.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ambroise",
+    "owner_name": "Ambroise",
+    "due_date": "2026-12-10",
+    "labels": [
+      "equipe:ambroise",
+      "module:drone",
+      "phase:extension"
+    ]
+  },
+  {
+    "id": "M2-14",
+    "title": "[M2-14] Valider l’extension avec l’affichage",
+    "body": "**Responsable prévu :** Ambroise\n**Échéance prévisionnelle :** 11/12/2026\n**Module :** drone\n\n### Travail à réaliser\nTester les catégories et compteurs avec les modules de Mathéo et d’Ethan.\n\n### Critère de validation\n- [ ] Les informations de type et nombre s’affichent sans incohérence.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ambroise",
+    "owner_name": "Ambroise",
+    "due_date": "2026-12-11",
+    "labels": [
+      "equipe:ambroise",
+      "module:drone",
+      "phase:extension"
+    ]
+  },
+  {
+    "id": "M2-15",
+    "title": "[M2-15] Rédiger la partie drone du rapport",
+    "body": "**Responsable prévu :** Ambroise\n**Échéance prévisionnelle :** 12/12/2026\n**Module :** drone\n\n### Travail à réaliser\nExpliquer déplacement, parcours des neuf cases, extension et captures de tests.\n\n### Critère de validation\n- [ ] Section technique avec preuves de tests prête.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ambroise",
+    "owner_name": "Ambroise",
+    "due_date": "2026-12-12",
+    "labels": [
+      "equipe:ambroise",
+      "module:drone",
+      "phase:rapport"
+    ]
+  },
+  {
+    "id": "M2-16",
+    "title": "[M2-16] Préparer la présentation orale du drone",
+    "body": "**Responsable prévu :** Ambroise\n**Échéance prévisionnelle :** 03/01/2027\n**Module :** drone\n\n### Travail à réaliser\nSavoir expliquer les fonctions, les cas aux bords et la détection en diagonale.\n\n### Critère de validation\n- [ ] Démonstration et questions techniques répétées.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ambroise",
+    "owner_name": "Ambroise",
+    "due_date": "2027-01-03",
+    "labels": [
+      "equipe:ambroise",
+      "module:drone",
+      "phase:soutenance"
+    ]
+  },
+  {
+    "id": "M3-01",
+    "title": "[M3-01] Valider les prototypes du module robot",
+    "body": "**Responsable prévu :** Jénushanth\n**Échéance prévisionnelle :** 03/12/2026\n**Module :** robot\n\n### Travail à réaliser\nÉcrire robot.h et définir les paramètres de déplacement, ramassage, dépôt et chargement.\n\n### Critère de validation\n- [ ] Interfaces validées par Mathéo et Ethan.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "jenushanth",
+    "owner_name": "Jénushanth",
+    "due_date": "2026-12-03",
+    "labels": [
+      "equipe:jenushanth",
+      "module:robot",
+      "phase:conception"
+    ]
+  },
+  {
+    "id": "M3-02",
+    "title": "[M3-02] Coder les déplacements du robot",
+    "body": "**Responsable prévu :** Jénushanth\n**Échéance prévisionnelle :** 04/12/2026\n**Module :** robot\n\n### Travail à réaliser\nDéplacer le robot dans quatre directions à partir d’une commande reçue.\n\n### Critère de validation\n- [ ] ZQSD provoque les déplacements attendus via main.c.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "jenushanth",
+    "owner_name": "Jénushanth",
+    "due_date": "2026-12-04",
+    "labels": [
+      "equipe:jenushanth",
+      "module:robot",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M3-03",
+    "title": "[M3-03] Bloquer les obstacles et les limites",
+    "body": "**Responsable prévu :** Jénushanth\n**Échéance prévisionnelle :** 04/12/2026\n**Module :** robot\n\n### Travail à réaliser\nEmpêcher le robot de traverser un obstacle ou de sortir de la grille.\n\n### Critère de validation\n- [ ] Un déplacement invalide ne modifie pas la position.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "jenushanth",
+    "owner_name": "Jénushanth",
+    "due_date": "2026-12-04",
+    "labels": [
+      "equipe:jenushanth",
+      "module:robot",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M3-04",
+    "title": "[M3-04] Renvoyer le résultat du déplacement",
+    "body": "**Responsable prévu :** Jénushanth\n**Échéance prévisionnelle :** 05/12/2026\n**Module :** robot\n\n### Travail à réaliser\nRetourner un indicateur succès/échec au programme principal.\n\n### Critère de validation\n- [ ] main.c peut décider de déclencher ou non le tirage 1/3.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "jenushanth",
+    "owner_name": "Jénushanth",
+    "due_date": "2026-12-05",
+    "labels": [
+      "equipe:jenushanth",
+      "module:robot",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M3-05",
+    "title": "[M3-05] Déclencher le ramassage automatique",
+    "body": "**Responsable prévu :** Jénushanth\n**Échéance prévisionnelle :** 05/12/2026\n**Module :** robot\n\n### Travail à réaliser\nVérifier après un déplacement si le robot se trouve sur un déchet détecté.\n\n### Critère de validation\n- [ ] Le ramassage s’effectue sans touche supplémentaire.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "jenushanth",
+    "owner_name": "Jénushanth",
+    "due_date": "2026-12-05",
+    "labels": [
+      "equipe:jenushanth",
+      "module:robot",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M3-06",
+    "title": "[M3-06] Refuser le ramassage d’un déchet inconnu",
+    "body": "**Responsable prévu :** Jénushanth\n**Échéance prévisionnelle :** 06/12/2026\n**Module :** robot\n\n### Travail à réaliser\nFaire dépendre le ramassage de l’état détecté du déchet.\n\n### Critère de validation\n- [ ] Un déchet non détecté n’est jamais ramassé.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "jenushanth",
+    "owner_name": "Jénushanth",
+    "due_date": "2026-12-06",
+    "labels": [
+      "equipe:jenushanth",
+      "module:robot",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M3-07",
+    "title": "[M3-07] Gérer la capacité maximale de 5 déchets",
+    "body": "**Responsable prévu :** Jénushanth\n**Échéance prévisionnelle :** 06/12/2026\n**Module :** robot\n\n### Travail à réaliser\nInitialiser le chargement à 0, l’incrémenter au ramassage et interdire un sixième déchet.\n\n### Critère de validation\n- [ ] Le chargement reste toujours entre 0 et 5.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "jenushanth",
+    "owner_name": "Jénushanth",
+    "due_date": "2026-12-06",
+    "labels": [
+      "equipe:jenushanth",
+      "module:robot",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M3-08",
+    "title": "[M3-08] Mettre à jour la réserve après ramassage",
+    "body": "**Responsable prévu :** Jénushanth\n**Échéance prévisionnelle :** 06/12/2026\n**Module :** robot\n\n### Travail à réaliser\nChanger l’état du déchet ramassé pour qu’il disparaisse de la carte.\n\n### Critère de validation\n- [ ] La case ne présente plus le déchet après sa récupération.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "jenushanth",
+    "owner_name": "Jénushanth",
+    "due_date": "2026-12-06",
+    "labels": [
+      "equipe:jenushanth",
+      "module:robot",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M3-09",
+    "title": "[M3-09] Détecter l’arrivée au centre de collecte",
+    "body": "**Responsable prévu :** Jénushanth\n**Échéance prévisionnelle :** 06/12/2026\n**Module :** robot\n\n### Travail à réaliser\nTester après mouvement la présence du robot sur le centre.\n\n### Critère de validation\n- [ ] Le dépôt peut se produire dès l’arrivée au centre.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "jenushanth",
+    "owner_name": "Jénushanth",
+    "due_date": "2026-12-06",
+    "labels": [
+      "equipe:jenushanth",
+      "module:robot",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M3-10",
+    "title": "[M3-10] Déposer automatiquement le chargement",
+    "body": "**Responsable prévu :** Jénushanth\n**Échéance prévisionnelle :** 07/12/2026\n**Module :** robot\n\n### Travail à réaliser\nQuand le robot arrive au centre avec des déchets, déposer toute sa charge et remettre le compteur à 0.\n\n### Critère de validation\n- [ ] Le robot est vide et peut repartir.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "jenushanth",
+    "owner_name": "Jénushanth",
+    "due_date": "2026-12-07",
+    "labels": [
+      "equipe:jenushanth",
+      "module:robot",
+      "phase:rapport"
+    ]
+  },
+  {
+    "id": "M3-11",
+    "title": "[M3-11] Mettre à jour le nombre de déchets déposés",
+    "body": "**Responsable prévu :** Jénushanth\n**Échéance prévisionnelle :** 07/12/2026\n**Module :** robot\n\n### Travail à réaliser\nAjouter le nombre déposé au total cumulé de collecte.\n\n### Critère de validation\n- [ ] Les compteurs de chargement et de dépôt sont cohérents.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "jenushanth",
+    "owner_name": "Jénushanth",
+    "due_date": "2026-12-07",
+    "labels": [
+      "equipe:jenushanth",
+      "module:robot",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M3-12",
+    "title": "[M3-12] Tester déplacements et obstacles du robot",
+    "body": "**Responsable prévu :** Jénushanth\n**Échéance prévisionnelle :** 08/12/2026\n**Module :** robot\n\n### Travail à réaliser\nTester les quatre directions, les bords et les collisions.\n\n### Critère de validation\n- [ ] Toutes les positions calculées sont correctes.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "jenushanth",
+    "owner_name": "Jénushanth",
+    "due_date": "2026-12-08",
+    "labels": [
+      "equipe:jenushanth",
+      "module:robot",
+      "phase:tests"
+    ]
+  },
+  {
+    "id": "M3-13",
+    "title": "[M3-13] Tester ramassage, capacité et détection",
+    "body": "**Responsable prévu :** Jénushanth\n**Échéance prévisionnelle :** 08/12/2026\n**Module :** robot\n\n### Travail à réaliser\nTester déchet détecté, inconnu, sixième déchet, déchet déjà ramassé.\n\n### Critère de validation\n- [ ] Le comportement attendu est respecté dans chaque cas.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "jenushanth",
+    "owner_name": "Jénushanth",
+    "due_date": "2026-12-08",
+    "labels": [
+      "equipe:jenushanth",
+      "module:robot",
+      "phase:tests"
+    ]
+  },
+  {
+    "id": "M3-14",
+    "title": "[M3-14] Tester le cycle complet de collecte",
+    "body": "**Responsable prévu :** Jénushanth\n**Échéance prévisionnelle :** 09/12/2026\n**Module :** robot\n\n### Travail à réaliser\nRamasser plusieurs déchets et les déposer au centre.\n\n### Critère de validation\n- [ ] Chargement réinitialisé et total déposé augmenté.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "jenushanth",
+    "owner_name": "Jénushanth",
+    "due_date": "2026-12-09",
+    "labels": [
+      "equipe:jenushanth",
+      "module:robot",
+      "phase:tests"
+    ]
+  },
+  {
+    "id": "M3-15",
+    "title": "[M3-15] Rédiger la partie robot du rapport",
+    "body": "**Responsable prévu :** Jénushanth\n**Échéance prévisionnelle :** 12/12/2026\n**Module :** robot\n\n### Travail à réaliser\nExpliquer déplacements, automatique, limite 5, dépôt, tests et difficultés.\n\n### Critère de validation\n- [ ] Texte et captures commentées prêts.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "jenushanth",
+    "owner_name": "Jénushanth",
+    "due_date": "2026-12-12",
+    "labels": [
+      "equipe:jenushanth",
+      "module:robot",
+      "phase:rapport"
+    ]
+  },
+  {
+    "id": "M3-16",
+    "title": "[M3-16] Préparer la présentation orale du robot",
+    "body": "**Responsable prévu :** Jénushanth\n**Échéance prévisionnelle :** 03/01/2027\n**Module :** robot\n\n### Travail à réaliser\nDémontrer un ramassage et un dépôt ; expliquer les fonctions et la capacité 5.\n\n### Critère de validation\n- [ ] Présentation et réponses aux questions préparées.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "jenushanth",
+    "owner_name": "Jénushanth",
+    "due_date": "2027-01-03",
+    "labels": [
+      "equipe:jenushanth",
+      "module:robot",
+      "phase:soutenance"
+    ]
+  },
+  {
+    "id": "M4-01",
+    "title": "[M4-01] Valider les contrats entre modules",
+    "body": "**Responsable prévu :** Ethan\n**Échéance prévisionnelle :** 03/12/2026\n**Module :** interface\n\n### Travail à réaliser\nVérifier avec l’équipe les signatures de fonctions, les structures partagées et la signification des retours de déplacement.\n\n### Critère de validation\n- [ ] Les quatre membres codent avec les mêmes conventions.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ethan",
+    "owner_name": "Ethan",
+    "due_date": "2026-12-03",
+    "labels": [
+      "equipe:ethan",
+      "module:interface",
+      "phase:conception"
+    ]
+  },
+  {
+    "id": "M4-02",
+    "title": "[M4-02] Créer affichage.h et ses prototypes",
+    "body": "**Responsable prévu :** Ethan\n**Échéance prévisionnelle :** 03/12/2026\n**Module :** interface\n\n### Travail à réaliser\nDéclarer les fonctions pour afficher la grille, l’état, l’aide, les erreurs et lire une touche.\n\n### Critère de validation\n- [ ] Les autres fichiers peuvent appeler ces fonctions via un en-tête.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ethan",
+    "owner_name": "Ethan",
+    "due_date": "2026-12-03",
+    "labels": [
+      "equipe:ethan",
+      "module:interface",
+      "phase:conception"
+    ]
+  },
+  {
+    "id": "M4-03",
+    "title": "[M4-03] Programmer le rendu de la grille console",
+    "body": "**Responsable prévu :** Ethan\n**Échéance prévisionnelle :** 04/12/2026\n**Module :** interface\n\n### Travail à réaliser\nParcourir lignes et colonnes pour afficher les cases sous une forme alignée.\n\n### Critère de validation\n- [ ] La carte reste rectangulaire et lisible dans le terminal.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ethan",
+    "owner_name": "Ethan",
+    "due_date": "2026-12-04",
+    "labels": [
+      "equipe:ethan",
+      "module:interface",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M4-04",
+    "title": "[M4-04] Afficher correctement drone, robot et centre",
+    "body": "**Responsable prévu :** Ethan\n**Échéance prévisionnelle :** 05/12/2026\n**Module :** interface\n\n### Travail à réaliser\nDéfinir une priorité d’affichage lorsque les engins partagent une case avec un centre ou un autre élément.\n\n### Critère de validation\n- [ ] Aucun symbole important n’est perdu, y compris au centre de collecte.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ethan",
+    "owner_name": "Ethan",
+    "due_date": "2026-12-05",
+    "labels": [
+      "equipe:ethan",
+      "module:interface",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M4-05",
+    "title": "[M4-05] Masquer les déchets non détectés",
+    "body": "**Responsable prévu :** Ethan\n**Échéance prévisionnelle :** 05/12/2026\n**Module :** interface\n\n### Travail à réaliser\nAfficher seulement les déchets connus en consultant leur état sans modifier les données de simulation.\n\n### Critère de validation\n- [ ] Un déchet caché ne peut pas être deviné grâce à l’affichage.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ethan",
+    "owner_name": "Ethan",
+    "due_date": "2026-12-05",
+    "labels": [
+      "equipe:ethan",
+      "module:interface",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M4-06",
+    "title": "[M4-06] Afficher les informations et la légende",
+    "body": "**Responsable prévu :** Ethan\n**Échéance prévisionnelle :** 06/12/2026\n**Module :** interface\n\n### Travail à réaliser\nAfficher engin sélectionné, chargement n/5, total déposé, légende et éventuellement statistiques par type.\n\n### Critère de validation\n- [ ] L’utilisateur comprend la carte et les compteurs affichés.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ethan",
+    "owner_name": "Ethan",
+    "due_date": "2026-12-06",
+    "labels": [
+      "equipe:ethan",
+      "module:interface",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M4-07",
+    "title": "[M4-07] Lire les touches du clavier",
+    "body": "**Responsable prévu :** Ethan\n**Échéance prévisionnelle :** 05/12/2026\n**Module :** interface\n\n### Travail à réaliser\nCréer une fonction de lecture des commandes (ZQSD, R, T, L) compatible avec la console Windows et les bibliothèques autorisées.\n\n### Critère de validation\n- [ ] Une touche saisie est lue et rendue au programme principal.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ethan",
+    "owner_name": "Ethan",
+    "due_date": "2026-12-05",
+    "labels": [
+      "equipe:ethan",
+      "module:interface",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M4-08",
+    "title": "[M4-08] Décoder les commandes et sélectionner l’engin",
+    "body": "**Responsable prévu :** Ethan\n**Échéance prévisionnelle :** 05/12/2026\n**Module :** interface\n\n### Travail à réaliser\nDans main.c, traiter R = robot et T = drone, conserver le mode courant et ignorer les commandes inconnues.\n\n### Critère de validation\n- [ ] Le bon engin est sélectionné sans le déplacer.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ethan",
+    "owner_name": "Ethan",
+    "due_date": "2026-12-05",
+    "labels": [
+      "equipe:ethan",
+      "module:interface",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M4-09",
+    "title": "[M4-09] Initialiser main.c et la simulation",
+    "body": "**Responsable prévu :** Ethan\n**Échéance prévisionnelle :** 04/12/2026\n**Module :** interface\n\n### Travail à réaliser\nCréer le démarrage du programme, appeler l’initialisation et initialiser le générateur aléatoire une seule fois.\n\n### Critère de validation\n- [ ] Le programme démarre sans erreur et affiche une grille valide.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ethan",
+    "owner_name": "Ethan",
+    "due_date": "2026-12-04",
+    "labels": [
+      "equipe:ethan",
+      "module:interface",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M4-10",
+    "title": "[M4-10] Coder la boucle principale et la sortie L",
+    "body": "**Responsable prévu :** Ethan\n**Échéance prévisionnelle :** 06/12/2026\n**Module :** interface\n\n### Travail à réaliser\nAfficher, lire une commande, la traiter et répéter jusqu’à L.\n\n### Critère de validation\n- [ ] La boucle tourne et L termine proprement le programme.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ethan",
+    "owner_name": "Ethan",
+    "due_date": "2026-12-06",
+    "labels": [
+      "equipe:ethan",
+      "module:interface",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M4-11",
+    "title": "[M4-11] Router les mouvements vers drone.c ou robot.c",
+    "body": "**Responsable prévu :** Ethan\n**Échéance prévisionnelle :** 06/12/2026\n**Module :** interface\n\n### Travail à réaliser\nConvertir ZQSD en direction puis appeler la fonction du module actif.\n\n### Critère de validation\n- [ ] Un déplacement n’est effectué qu’une seule fois et sur le bon engin.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ethan",
+    "owner_name": "Ethan",
+    "due_date": "2026-12-06",
+    "labels": [
+      "equipe:ethan",
+      "module:interface",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M4-12",
+    "title": "[M4-12] Orchestrer les actions après déplacement valide",
+    "body": "**Responsable prévu :** Ethan\n**Échéance prévisionnelle :** 07/12/2026\n**Module :** interface\n\n### Travail à réaliser\nAprès succès seulement : tirage 1/3 et création éventuelle, détection drone, ramassage ou dépôt du robot selon la position.\n\n### Critère de validation\n- [ ] Les règles s’exécutent dans l’ordre prévu sans traitement après une action invalide.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ethan",
+    "owner_name": "Ethan",
+    "due_date": "2026-12-07",
+    "labels": [
+      "equipe:ethan",
+      "module:interface",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M4-13",
+    "title": "[M4-13] Gérer erreurs et réaffichage",
+    "body": "**Responsable prévu :** Ethan\n**Échéance prévisionnelle :** 07/12/2026\n**Module :** interface\n\n### Travail à réaliser\nAfficher un message en cas de déplacement refusé et actualiser la console sans révéler les déchets cachés.\n\n### Critère de validation\n- [ ] Aucune création aléatoire sur un déplacement bloqué et affichage à jour.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ethan",
+    "owner_name": "Ethan",
+    "due_date": "2026-12-07",
+    "labels": [
+      "equipe:ethan",
+      "module:interface",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M4-14",
+    "title": "[M4-14] Compiler et intégrer les quatre modules",
+    "body": "**Responsable prévu :** Ethan\n**Échéance prévisionnelle :** 09/12/2026\n**Module :** interface\n\n### Travail à réaliser\nPréparer et tester une commande GCC complète incluant tous les fichiers .c et les dépendances nécessaires ; corriger les erreurs d’interface avec l’équipe.\n\n### Critère de validation\n- [ ] Le projet complet compile et s’exécute sans erreur de liaison.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ethan",
+    "owner_name": "Ethan",
+    "due_date": "2026-12-09",
+    "labels": [
+      "equipe:ethan",
+      "module:interface",
+      "phase:developpement"
+    ]
+  },
+  {
+    "id": "M4-15",
+    "title": "[M4-15] Réaliser les tests globaux et le graphe d’appels",
+    "body": "**Responsable prévu :** Ethan\n**Échéance prévisionnelle :** 11/12/2026\n**Module :** interface\n\n### Travail à réaliser\nTester parcours complet drone → robot → centre, sauvegarder captures commentées et tracer les appels de fonctions réels.\n\n### Critère de validation\n- [ ] La démonstration complète fonctionne et le graphe d’appels est cohérent.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ethan",
+    "owner_name": "Ethan",
+    "due_date": "2026-12-11",
+    "labels": [
+      "equipe:ethan",
+      "module:interface",
+      "phase:rapport"
+    ]
+  },
+  {
+    "id": "M4-16",
+    "title": "[M4-16] Rédiger les parties communes et préparer l’oral",
+    "body": "**Responsable prévu :** Ethan\n**Échéance prévisionnelle :** 13/12/2026\n**Module :** interface\n\n### Travail à réaliser\nRassembler planning réel, modifications, rapport final, bibliographie/aides IA et bilan collectif ; fournir une introduction pour la future soutenance.\n\n### Critère de validation\n- [ ] Rapport final prêt et relu par tous avant le dépôt.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "ethan",
+    "owner_name": "Ethan",
+    "due_date": "2026-12-13",
+    "labels": [
+      "equipe:ethan",
+      "module:interface",
+      "phase:soutenance"
+    ]
+  },
+  {
+    "id": "EQ-01",
+    "title": "[EQ-01] Valider les deux extensions retenues",
+    "body": "**Responsable prévu :** Toute l’équipe\n**Échéance prévisionnelle :** 03/12/2026\n**Module :** collectif\n\n### Travail à réaliser\nConfirmer le choix et la portée des deux extensions avant de les développer.\n\n### Critère de validation\n- [ ] Accord sur les extensions et leur priorité après la simulation de base.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "equipe",
+    "owner_name": "Toute l’équipe",
+    "due_date": "2026-12-03",
+    "labels": [
+      "equipe:collectif",
+      "module:collectif",
+      "phase:extension"
+    ]
+  },
+  {
+    "id": "EQ-02",
+    "title": "[EQ-02] Valider la simulation de base de bout en bout",
+    "body": "**Responsable prévu :** Toute l’équipe\n**Échéance prévisionnelle :** 10/12/2026\n**Module :** collectif\n\n### Travail à réaliser\nExécuter un scénario montrant apparition, détection, ramassage jusqu’à 5, retour au centre, dépôt, et commandes.\n\n### Critère de validation\n- [ ] Les quatre membres valident le scénario avant de finaliser les extensions.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "equipe",
+    "owner_name": "Toute l’équipe",
+    "due_date": "2026-12-10",
+    "labels": [
+      "equipe:collectif",
+      "module:collectif",
+      "phase:tests"
+    ]
+  },
+  {
+    "id": "EQ-03",
+    "title": "[EQ-03] Relire et déposer le rapport et le code",
+    "body": "**Responsable prévu :** Toute l’équipe\n**Échéance prévisionnelle :** 14/12/2026\n**Module :** collectif\n\n### Travail à réaliser\nVérifier code, tests, captures, planning réel, modifications, graphe d’appels, bilans et sources/aides ; déposer le rendu.\n\n### Critère de validation\n- [ ] Tous les éléments demandés sont présents et le dépôt est confirmé.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "equipe",
+    "owner_name": "Toute l’équipe",
+    "due_date": "2026-12-14",
+    "labels": [
+      "equipe:collectif",
+      "module:collectif",
+      "phase:rapport"
+    ]
+  },
+  {
+    "id": "EQ-04",
+    "title": "[EQ-04] Répéter la soutenance ensemble",
+    "body": "**Responsable prévu :** Toute l’équipe\n**Échéance prévisionnelle :** 03/01/2027\n**Module :** collectif\n\n### Travail à réaliser\nFaire une démonstration globale ; chaque membre explique son module et répond à des questions croisées.\n\n### Critère de validation\n- [ ] Les quatre étudiants savent présenter le fonctionnement complet.\n\n> Projet EcoBots – ING1 ECE 2026–2027. Suivi issu de la planification collective. Les dates sont des cibles internes, modifiables selon l’avancement.",
+    "owner_key": "equipe",
+    "owner_name": "Toute l’équipe",
+    "due_date": "2027-01-03",
+    "labels": [
+      "equipe:collectif",
+      "module:collectif",
+      "phase:soutenance"
+    ]
+  }
+]

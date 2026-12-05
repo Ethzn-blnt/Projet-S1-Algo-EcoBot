@@ -2,6 +2,10 @@
 #ifndef AFFICHAGE_H
 #define AFFICHAGE_H
 
+// Afficher la grille de la reserve
+void afficherGrille(int lignes, int colonnes,
+                    char grille[lignes][colonnes]);
+
 // Afficher les commandes disponibles
 void afficherCommandes(void);
 

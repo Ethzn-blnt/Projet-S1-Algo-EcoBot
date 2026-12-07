@@ -2,9 +2,20 @@
 #ifndef AFFICHAGE_H
 #define AFFICHAGE_H
 
-// Afficher la grille de la reserve
+// Affichage simple de la grille
 void afficherGrille(int lignes, int colonnes,
                     char grille[lignes][colonnes]);
+
+// Affichage avec les positions du drone et du robot
+void afficherGrilleAvecEngins(
+    int lignes,
+    int colonnes,
+    char terrain[lignes][colonnes],
+    int ligneDrone,
+    int colonneDrone,
+    int ligneRobot,
+    int colonneRobot
+);
 
 // Afficher les commandes disponibles
 void afficherCommandes(void);

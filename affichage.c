@@ -19,3 +19,48 @@ void afficherGrille(int lignes, int colonnes,
 
     printf("\n");
 }
+void afficherGrilleAvecEngins(
+    int lignes,
+    int colonnes,
+    char terrain[lignes][colonnes],
+    int ligneDrone,
+    int colonneDrone,
+    int ligneRobot,
+    int colonneRobot
+)
+{
+    printf("\n=== ECOBOTS - RESERVE NATURELLE ===\n\n");
+
+    for (int i = 0; i < lignes; i++)
+    {
+        for (int j = 0; j < colonnes; j++)
+        {
+            char symbole = terrain[i][j];
+
+            // Le drone et le robot sont sur la meme case
+            if (i == ligneDrone && j == colonneDrone &&
+                i == ligneRobot && j == colonneRobot)
+            {
+                symbole = 'X';
+            }
+            // Le drone est sur cette case
+            else if (i == ligneDrone && j == colonneDrone)
+            {
+                symbole = 'D';
+            }
+            // Le robot est sur cette case
+            else if (i == ligneRobot && j == colonneRobot)
+            {
+                symbole = 'R';
+            }
+
+            printf("%c", symbole);
+        }
+
+        printf("\n");
+    }
+
+    printf("\n");
+    printf("D = Drone | R = Robot | X = Deux engins\n");
+    printf("C = Centre de collecte | # = Obstacle\n\n");
+}

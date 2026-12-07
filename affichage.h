@@ -26,4 +26,16 @@ void afficherErreur(const char *message);
 // Lire une commande clavier
 char lireCommande(void);
 
+
+void afficherGrilleAvecDechets(
+    int lignes,
+    int colonnes,
+    const char terrain[lignes][colonnes],
+    const int etatDechets[lignes][colonnes],
+    int ligneDrone,
+    int colonneDrone,
+    int ligneRobot,
+    int colonneRobot
+);
+
 #endif

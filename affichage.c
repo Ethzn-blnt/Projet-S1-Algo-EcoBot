@@ -64,3 +64,55 @@ void afficherGrilleAvecEngins(
     printf("D = Drone | R = Robot | X = Deux engins\n");
     printf("C = Centre de collecte | # = Obstacle\n\n");
 }
+
+
+void afficherGrilleAvecDechets(
+    int lignes,
+    int colonnes,
+    const char terrain[lignes][colonnes],
+    const int etatDechets[lignes][colonnes],
+    int ligneDrone,
+    int colonneDrone,
+    int ligneRobot,
+    int colonneRobot
+)
+{
+    printf("\n=== ECOBOTS - RESERVE NATURELLE ===\n\n");
+
+    for (int i = 0; i < lignes; i++)
+    {
+        for (int j = 0; j < colonnes; j++)
+        {
+            char symbole = terrain[i][j];
+
+            // Afficher uniquement les dechets detectes
+            if (etatDechets[i][j] == 2)
+            {
+                symbole = '?';
+            }
+
+            // Priorite aux engins sur la case
+            if (i == ligneDrone && j == colonneDrone &&
+                i == ligneRobot && j == colonneRobot)
+            {
+                symbole = 'X';
+            }
+            else if (i == ligneDrone && j == colonneDrone)
+            {
+                symbole = 'D';
+            }
+            else if (i == ligneRobot && j == colonneRobot)
+            {
+                symbole = 'R';
+            }
+
+            printf("%c", symbole);
+        }
+
+        printf("\n");
+    }
+
+    printf("\n");
+    printf("D = Drone | R = Robot | X = Deux engins\n");
+    printf("? = Dechet detecte | C = Centre | # = Obstacle\n\n");
+}

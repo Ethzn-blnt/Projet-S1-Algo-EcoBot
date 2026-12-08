@@ -1,83 +1,75 @@
 
 #include "drone.h"
 
-#define DECHET '?'
-#define DECHET_DETECTE '!'
-
 // DEPLACEMENT DU DRONE
 
-int deplacerDrone(int lignes, int colonnes,
-                  char terrain[lignes][colonnes],
-                  int *ligneDrone, int *colonneDrone,
+int deplacerDrone(char grille[LIGNES][COLONNES],
+                  int *x_drone, int *y_drone,
                   char commande)
 {
-    int nouvelleLigne = *ligneDrone;
-    int nouvelleColonne = *colonneDrone;
+    int nouveau_x = *x_drone;
+    int nouveau_y = *y_drone;
 
-    // Deplacement vers le haut
-    if (commande == 'z' || commande == 'Z')
+    // Calcul de la nouvelle position
+    if (commande == HAUT || commande == 'z')
     {
-        nouvelleLigne--;
+        nouveau_y--;
     }
-    // Deplacement vers le bas
-    else if (commande == 's' || commande == 'S')
+    else if (commande == BAS || commande == 's')
     {
-        nouvelleLigne++;
+        nouveau_y++;
     }
-    // Deplacement vers la gauche
-    else if (commande == 'q' || commande == 'Q')
+    else if (commande == GAUCHE || commande == 'q')
     {
-        nouvelleColonne--;
+        nouveau_x--;
     }
-    // Deplacement vers la droite
-    else if (commande == 'd' || commande == 'D')
+    else if (commande == DROITE || commande == 'd')
     {
-        nouvelleColonne++;
+        nouveau_x++;
     }
     else
     {
-        return 0;
+        return DEPLACEMENT_REFUSE;
     }
 
     // Verification des limites de la grille
-    if (nouvelleLigne < 0 || nouvelleLigne >= lignes ||
-        nouvelleColonne < 0 || nouvelleColonne >= colonnes)
+    if (nouveau_x < 0 || nouveau_x >= COLONNES ||
+        nouveau_y < 0 || nouveau_y >= LIGNES)
     {
-        return 0;
+        return DEPLACEMENT_REFUSE;
     }
 
     // Verification des obstacles
-    if (terrain[nouvelleLigne][nouvelleColonne] == '#')
+    if (grille[nouveau_y][nouveau_x] == OBSTACLE)
     {
-        return 0;
+        return DEPLACEMENT_REFUSE;
     }
 
-    // Mise a jour de la position du drone
-    *ligneDrone = nouvelleLigne;
-    *colonneDrone = nouvelleColonne;
+    // Mise a jour de la position
+    *x_drone = nouveau_x;
+    *y_drone = nouveau_y;
 
-    return 1;
+    return DEPLACEMENT_REUSSI;
 }
 
 
 // DETECTION DES DECHETS
 
-void detecterDechets(int lignes, int colonnes,
-                     char terrain[lignes][colonnes],
-                     int ligneDrone, int colonneDrone)
+void detecterDechets(char grille[LIGNES][COLONNES],
+                     int x_drone, int y_drone)
 {
-    for (int i = ligneDrone - 1; i <= ligneDrone + 1; i++)
+    for (int i = y_drone - 1; i <= y_drone + 1; i++)
     {
-        for (int j = colonneDrone - 1; j <= colonneDrone + 1; j++)
+        for (int j = x_drone - 1; j <= x_drone + 1; j++)
         {
-            // Verification des limites
-            if (i >= 0 && i < lignes &&
-                j >= 0 && j < colonnes)
+            // Verification des limites de la grille
+            if (i >= 0 && i < LIGNES &&
+                j >= 0 && j < COLONNES)
             {
-                // Detection d'un dechet
-                if (terrain[i][j] == DECHET)
+                // Detection du dechet
+                if (grille[i][j] == DECHET)
                 {
-                    terrain[i][j] = DECHET_DETECTE;
+                    grille[i][j] = DECHET_DETECTE;
                 }
             }
         }

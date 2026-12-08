@@ -1,6 +1,26 @@
 
 #include <stdio.h>
+#include <conio.h>
+#include <ctype.h>
 #include "affichage.h"
+
+
+char lireCommande(void)
+{
+    // Lire une touche sans appuyer sur Entree
+    int touche = _getch();
+
+    // Ignorer les touches speciales (fleches, etc.)
+    if (touche == 0 || touche == 224)
+    {
+        _getch();
+        return '\0';
+    }
+
+    // Convertir les lettres minuscules en majuscules
+    return (char)toupper((unsigned char)touche);
+}
+
 
 void afficherGrille(int lignes, int colonnes,
                     char grille[lignes][colonnes])

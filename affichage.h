@@ -38,4 +38,14 @@ void afficherGrilleAvecDechets(
     int colonneRobot
 );
 
+
+void afficherInformations(
+    char enginSelectionne,
+    int chargementRobot,
+    int totalDepose
+);
+
+void afficherLegende(void);
+
+
 #endif

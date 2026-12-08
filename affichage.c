@@ -116,3 +116,45 @@ void afficherGrilleAvecDechets(
     printf("D = Drone | R = Robot | X = Deux engins\n");
     printf("? = Dechet detecte | C = Centre | # = Obstacle\n\n");
 }
+
+
+void afficherInformations(
+    char enginSelectionne,
+    int chargementRobot,
+    int totalDepose
+)
+{
+    printf("\n=== ECOBOTS - INFORMATIONS ===\n\n");
+
+    // Afficher l'engin actuellement selectionne
+    if (enginSelectionne == 'D')
+    {
+        printf("Engin selectionne : Drone\n");
+    }
+    else if (enginSelectionne == 'R')
+    {
+        printf("Engin selectionne : Robot\n");
+    }
+    else
+    {
+        printf("Engin selectionne : Inconnu\n");
+    }
+
+    // Afficher les compteurs
+    printf("Chargement robot  : %d/5\n", chargementRobot);
+    printf("Total depose      : %d\n", totalDepose);
+}
+
+void afficherLegende(void)
+{
+    printf("\n=== LEGENDE ===\n");
+
+    printf("# : Obstacle\n");
+    printf(". : Case libre\n");
+    printf("C : Centre de collecte\n");
+    printf("D : Drone\n");
+    printf("R : Robot\n");
+    printf("X : Deux engins\n");
+    printf("? : Dechet detecte\n");
+    printf("\n");
+}

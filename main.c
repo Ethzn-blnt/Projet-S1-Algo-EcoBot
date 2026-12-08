@@ -1,72 +1,117 @@
 
 #include <stdio.h>
+#include "types.h"
 #include "affichage.h"
+#include "drone.h"
+#include "robot.h"
 
 int main(void)
 {
-    // Au demarrage, le drone est selectionne
-    char enginSelectionne = 'D';
+    // Carte provisoire en attendant simulation.c
+    char grille[LIGNES][COLONNES] = {
+        "############",
+        "#..........#",
+        "#.*...*....#",
+        "#...#......#",
+        "#.....C....#",
+        "############"
+    };
 
-    // 1 = programme en cours, 0 = arret
-    int jeuEnCours = 1;
+    // Position initiale du drone
+    int x_drone = 1;
+    int y_drone = 1;
 
-    printf("=== BIENVENUE DANS ECOBOTS ===\n");
+    // Initialisation du robot
+    Robot robot;
+    initialiser_robot(&robot, 0, grille,
+                     2, 1, 6, 4);
 
-    while (jeuEnCours == 1)
+    // Drone selectionne au demarrage
+    char enginSelectionne = SYMBOLE_DRONE;
+
+    // Premiere detection
+    detecterDechets(grille, x_drone, y_drone);
+
+    while (1)
     {
-        // Afficher l'engin selectionne
-        // Les compteurs sont provisoirement a zero
-        afficherInformations(enginSelectionne, 0, 0);
+        // Affichage de la reserve
+        afficherGrilleAvecEngins(
+            LIGNES, COLONNES, grille,
+            y_drone, x_drone,
+            robot.y_robot, robot.x_robot
+        );
 
-        printf("\nR : Selectionner le robot\n");
-        printf("T : Selectionner le drone\n");
-        printf("ZQSD : Deplacements (a programmer)\n");
-        printf("L : Quitter\n");
+        afficherInformations(
+            enginSelectionne,
+            robot.nb_dechets,
+            robot.nb_collectes
+        );
 
-        printf("\nVotre commande : ");
+        printf("\nZQSD : Deplacer l'engin\n");
+        printf("R : Robot | T : Drone | L : Quitter\n");
+        printf("Commande : ");
         fflush(stdout);
 
-        // Lire la touche du joueur
         char commande = lireCommande();
-
         printf("\n");
 
-        // Interpreter la commande
-        switch (commande)
+        // Quitter
+        if (commande == TOUCHE_QUITTER)
         {
-            case 'R':
-                enginSelectionne = 'R';
-                printf("Robot selectionne !\n");
-                break;
+            break;
+        }
 
-            case 'T':
-                enginSelectionne = 'D';
-                printf("Drone selectionne !\n");
-                break;
+        // Changer d'engin
+        if (commande == TOUCHE_ROBOT)
+        {
+            enginSelectionne = SYMBOLE_ROBOT;
+            continue;
+        }
 
-            case 'L':
-                jeuEnCours = 0;
-                break;
+        if (commande == TOUCHE_DRONE)
+        {
+            enginSelectionne = SYMBOLE_DRONE;
+            continue;
+        }
 
-            case 'Z':
-            case 'Q':
-            case 'S':
-            case 'D':
-                printf("Deplacement %c reconnu.\n", commande);
-                printf("Le mouvement sera programme plus tard.\n");
-                break;
+        // Verifier si c'est une direction
+        if (commande != HAUT &&
+            commande != BAS &&
+            commande != GAUCHE &&
+            commande != DROITE)
+        {
+            printf("Commande inconnue.\n");
+            continue;
+        }
 
-            case '\0':
-                printf("Touche speciale ignoree.\n");
-                break;
+        // Deplacer le drone
+        if (enginSelectionne == SYMBOLE_DRONE)
+        {
+            int reussi = deplacerDrone(
+                grille, &x_drone, &y_drone,
+                commande
+            );
 
-            default:
-                printf("Commande inconnue : ignoree.\n");
-                break;
+            if (reussi == DEPLACEMENT_REUSSI)
+            {
+                detecterDechets(
+                    grille, x_drone, y_drone
+                );
+            }
+            else
+            {
+                printf("Deplacement impossible.\n");
+            }
+        }
+        // Deplacer le robot
+        else
+        {
+            gerer_robot(
+                &robot, grille, commande
+            );
         }
     }
 
-    printf("\nFin du programme EcoBots.\n");
-
+    printf("\nFin de la simulation EcoBots.\n");
     return 0;
 }

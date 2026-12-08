@@ -3,6 +3,7 @@
 #include <conio.h>
 #include <ctype.h>
 #include "affichage.h"
+#include "types.h"
 
 
 char lireCommande(void)
@@ -55,7 +56,14 @@ void afficherGrilleAvecEngins(
     {
         for (int j = 0; j < colonnes; j++)
         {
-            char symbole = terrain[i][j];
+
+char symbole = terrain[i][j];
+
+// Ne pas montrer les dechets inconnus
+if (symbole == DECHET)
+{
+    symbole = CASE_VIDE;
+}
 
             // Le drone et le robot sont sur la meme case
             if (i == ligneDrone && j == colonneDrone &&
@@ -103,13 +111,21 @@ void afficherGrilleAvecDechets(
     {
         for (int j = 0; j < colonnes; j++)
         {
-            char symbole = terrain[i][j];
 
-            // Afficher uniquement les dechets detectes
-            if (etatDechets[i][j] == 2)
-            {
-                symbole = '?';
-            }
+char symbole = terrain[i][j];
+
+// Masquer les dechets non detectes
+if (symbole == '*')
+{
+    symbole = '.';
+}
+
+// Afficher les dechets detectes
+if (etatDechets[i][j] == 2)
+{
+    symbole = '?';
+}
+
 
             // Priorite aux engins sur la case
             if (i == ligneDrone && j == colonneDrone &&

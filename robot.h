@@ -1,25 +1,7 @@
 #ifndef ROBOT_H
 #define ROBOT_H
 
-/* Dimensions de la réserve naturelle */
-#define LIGNES 6
-#define COLONNES 12
-
-/* Capacité maximale d'un robot et taille de la flotte */
-#define CAPACITE_MAX 5
-#define MAX_ROBOTS 3
-
-/* Modes de fonctionnement */
-#define MODE_MANUEL 0
-#define MODE_AUTOMATIQUE 1
-
-/* Symboles harmonisés avec affichage.c (Ethan) */
-#define CASE_VIDE '.'
-#define SYMBOLE_ROBOT 'R'
-#define SYMBOLE_DRONE 'D'
-#define OBSTACLE '#'
-#define CENTRE_COLLECTE 'C'
-#define DECHET_DETECTE '?'  /* Représenté par '?' dans l'affichage d'Ethan */
+#include "types.h"
 
 /* Structure représentant un robot de collecte */
 typedef struct {

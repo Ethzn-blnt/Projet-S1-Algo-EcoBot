@@ -8,17 +8,29 @@
 
 char lireCommande(void)
 {
-    // Lire une touche sans appuyer sur Entree
-    int touche = _getch();
-
-    // Ignorer les touches speciales (fleches, etc.)
-    if (touche == 0 || touche == 224)
+    // Verifier si une touche est disponible
+    if (!_kbhit())
     {
-        _getch();
-        return '\0';
+        return 0;
     }
 
-    // Convertir les lettres minuscules en majuscules
+    // Recuperer la touche
+    int touche = _getch();
+
+    // Gestion des fleches directionnelles
+    if (touche == 0 || touche == 224)
+    {
+        switch (_getch())
+        {
+            case 72: return HAUT;
+            case 80: return BAS;
+            case 75: return GAUCHE;
+            case 77: return DROITE;
+            default: return 0;
+        }
+    }
+
+    // Conversion en majuscule
     return (char)toupper((unsigned char)touche);
 }
 

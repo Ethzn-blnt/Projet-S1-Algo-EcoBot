@@ -1,11 +1,36 @@
 
 #include <stdio.h>
-#include <conio.h>
+#include <stdlib.h>
 #include <ctype.h>
+// Les declarations Windows doivent preceder les macros CX et CY.
+#include "affichage_console.h"
 #include "affichage.h"
-#include "types.h"
+#include "simulation.h"
 
+void ouvrir(void)
+{
+    clrscr();
+    hide_cursor();
+}
 
+void fermer(void)
+{
+    set_color(LIGHTGRAY, BLACK);
+    show_cursor();
+    printf("\n");
+}
+
+unsigned long millisecondes(void)
+{
+    return GetTickCount();
+}
+
+void attendreImage(void)
+{
+    Sleep(16);
+}
+
+// M4-11 : lecture du clavier sans attendre une touche
 char lireCommande(void)
 {
     // Verifier si une touche est disponible
@@ -34,175 +59,157 @@ char lireCommande(void)
     return (char)toupper((unsigned char)touche);
 }
 
-
-void afficherGrille(int lignes, int colonnes,
-                    char grille[lignes][colonnes])
+// M4-13 : choisir le symbole a afficher sans modifier le terrain.
+static void afficherCase(const Jeu *jeu, int x, int y)
 {
-    printf("\n=== ECOBOTS - RESERVE NATURELLE ===\n\n");
+    char symbole = jeu->grille[y][x];
+    int texte = DARKGRAY;
+    int fond = BLACK;
 
-    for (int i = 0; i < lignes; i++)
+    if (jeu->explore[y][x]) texte = LIGHTGRAY;
+
+    // Une case avec un dechet cache ressemble a une case libre.
+    if (symbole == DECHET) symbole = CASE_VIDE;
+
+    if (symbole == CASE_VIDE && prioritaire(x, y))
     {
-        for (int j = 0; j < colonnes; j++)
+        symbole = '!';
+        texte = LIGHTMAGENTA;
+    }
+    else if (symbole == OBSTACLE) texte = LIGHTGREEN;
+    else if (symbole == CENTRE_COLLECTE || symbole == STATION) texte = YELLOW;
+    else if (symbole == DECHET_DETECTE)
+    {
+        texte = WHITE;
+        switch (jeu->typesDechets[y][x])
         {
-            printf("%c", grille[i][j]);
+            case TYPE_PLASTIQUE: symbole = 'B'; break;
+            case TYPE_PAPIER:    symbole = 'P'; break;
+            case TYPE_VERRE:     symbole = 'V'; break;
+            default:             symbole = '?'; break;
         }
+    }
 
+    // Le carre bleu indique le scan du drone, y compris les diagonales.
+    if (abs(x - jeu->x_drone) <= 1 && abs(y - jeu->y_drone) <= 1)
+        fond = BLUE;
+
+    // Les robots sont superposes au terrain uniquement a l'ecran.
+    int nbRobots = 0;
+    for (int i = 0; i < MAX_ROBOTS; i++)
+    {
+        if (jeu->robots[i].x_robot == x && jeu->robots[i].y_robot == y)
+        {
+            nbRobots++;
+            symbole = '1' + i;
+            texte = LIGHTRED;
+            if (jeu->selection == i)
+            {
+                texte = BLACK;
+                fond = YELLOW;
+            }
+        }
+    }
+
+    // Plusieurs robots peuvent stationner au centre.
+    if (nbRobots > 1) symbole = CENTRE_COLLECTE;
+
+    if (jeu->x_drone == x && jeu->y_drone == y)
+    {
+        if (nbRobots > 0) symbole = 'X';
+        else symbole = 'D';
+        texte = LIGHTCYAN;
+        fond = BLUE;
+    }
+
+    set_color(texte, fond);
+    printf(" %c ", symbole);
+    fflush(stdout);
+}
+
+static void afficherGrilleAvecEngins(const Jeu *jeu)
+{
+    for (int y = 0; y < LIGNES; y++)
+    {
+        for (int x = 0; x < COLONNES; x++)
+        {
+            afficherCase(jeu, x, y);
+        }
+        set_color(LIGHTGRAY, BLACK);
         printf("\n");
     }
-
-    printf("\n");
 }
-void afficherGrilleAvecEngins(
-    int lignes,
-    int colonnes,
-    char terrain[lignes][colonnes],
-    int ligneDrone,
-    int colonneDrone,
-    int ligneRobot,
-    int colonneRobot
-)
-{
-    printf("\n=== ECOBOTS - RESERVE NATURELLE ===\n\n");
 
-    for (int i = 0; i < lignes; i++)
+static void afficherEnergie(int batterie)
+{
+    if (batterie <= 20) text_color(LIGHTRED);
+    else if (batterie <= 50) text_color(YELLOW);
+    else text_color(LIGHTGREEN);
+    printf("%3d%%", batterie);
+    fflush(stdout);
+    text_color(LIGHTGRAY);
+}
+
+static void afficherInformations(const Jeu *jeu)
+{
+    char marque = ' ';
+    if (jeu->selection == -1) marque = '>';
+    printf(" %cDrone ", marque);
+    afficherEnergie(jeu->batterieDrone);
+
+    int auCentre = 0;
+    for (int i = 0; i < MAX_ROBOTS; i++)
     {
-        for (int j = 0; j < colonnes; j++)
-        {
-
-char symbole = terrain[i][j];
-
-// Ne pas montrer les dechets inconnus
-if (symbole == DECHET)
-{
-    symbole = CASE_VIDE;
-}
-
-            // Le drone et le robot sont sur la meme case
-            if (i == ligneDrone && j == colonneDrone &&
-                i == ligneRobot && j == colonneRobot)
-            {
-                symbole = 'X';
-            }
-            // Le drone est sur cette case
-            else if (i == ligneDrone && j == colonneDrone)
-            {
-                symbole = 'D';
-            }
-            // Le robot est sur cette case
-            else if (i == ligneRobot && j == colonneRobot)
-            {
-                symbole = 'R';
-            }
-
-            printf("%c", symbole);
-        }
-
-        printf("\n");
+        const Robot *r = &jeu->robots[i];
+        if (r->x_robot == CX && r->y_robot == CY) auCentre++;
+        marque = ' ';
+        if (jeu->selection == i) marque = '>';
+        printf("   %cR%d ", marque, i+1);
+        afficherEnergie(r->batterie);
+        printf(" %d/%d", r->nb_dechets, CAPACITE_MAX);
     }
 
-    printf("\n");
-    printf("D = Drone | R = Robot | X = Deux engins\n");
-    printf("C = Centre de collecte | # = Obstacle\n\n");
+    printf("\n Au centre : %d/%d   Detectes : B plastique %3d  P papier %3d  V verre %3d\n",
+           auCentre, MAX_ROBOTS,
+           jeu->statistiques.detectesParType[TYPE_PLASTIQUE],
+           jeu->statistiques.detectesParType[TYPE_PAPIER],
+           jeu->statistiques.detectesParType[TYPE_VERRE]);
 }
 
-
-void afficherGrilleAvecDechets(
-    int lignes,
-    int colonnes,
-    const char terrain[lignes][colonnes],
-    const int etatDechets[lignes][colonnes],
-    int ligneDrone,
-    int colonneDrone,
-    int ligneRobot,
-    int colonneRobot
-)
+void afficher(const Jeu *jeu, Ecran ecran)
 {
-    printf("\n=== ECOBOTS - RESERVE NATURELLE ===\n\n");
+    const char *titre = "MANUEL";
+    const char *message = jeu->message;
+    if (jeu->mode == MODE_AUTOMATIQUE) titre = "AUTOMATIQUE";
 
-    for (int i = 0; i < lignes; i++)
+    if (ecran == MENU)
     {
-        for (int j = 0; j < colonnes; j++)
-        {
-
-char symbole = terrain[i][j];
-
-// Masquer les dechets non detectes
-if (symbole == '*')
-{
-    symbole = '.';
-}
-
-// Afficher les dechets detectes
-if (etatDechets[i][j] == 2)
-{
-    symbole = '?';
-}
-
-
-            // Priorite aux engins sur la case
-            if (i == ligneDrone && j == colonneDrone &&
-                i == ligneRobot && j == colonneRobot)
-            {
-                symbole = 'X';
-            }
-            else if (i == ligneDrone && j == colonneDrone)
-            {
-                symbole = 'D';
-            }
-            else if (i == ligneRobot && j == colonneRobot)
-            {
-                symbole = 'R';
-            }
-
-            printf("%c", symbole);
-        }
-
-        printf("\n");
+        titre = "MENU";
+        message = "M ou A pour commencer. Le drone reste manuel.";
+    }
+    else if (ecran == PAUSE)
+    {
+        titre = "PAUSE";
+        message = "P pour reprendre.";
+    }
+    else if (ecran == VICTOIRE)
+    {
+        titre = "MISSION ACCOMPLIE";
+        message = "Bravo ! M ou A pour rejouer.";
     }
 
-    printf("\n");
-    printf("D = Drone | R = Robot | X = Deux engins\n");
-    printf("? = Dechet detecte | C = Centre | # = Obstacle\n\n");
-}
-
-
-void afficherInformations(
-    char enginSelectionne,
-    int chargementRobot,
-    int totalDepose
-)
-{
-    printf("\n=== ECOBOTS - INFORMATIONS ===\n\n");
-
-    // Afficher l'engin actuellement selectionne
-    if (enginSelectionne == 'D')
-    {
-        printf("Engin selectionne : Drone\n");
-    }
-    else if (enginSelectionne == 'R')
-    {
-        printf("Engin selectionne : Robot\n");
-    }
-    else
-    {
-        printf("Engin selectionne : Inconnu\n");
-    }
-
-    // Afficher les compteurs
-    printf("Chargement robot  : %d/5\n", chargementRobot);
-    printf("Total depose      : %d\n", totalDepose);
-}
-
-void afficherLegende(void)
-{
-    printf("\n=== LEGENDE ===\n");
-
-    printf("# : Obstacle\n");
-    printf(". : Case libre\n");
-    printf("C : Centre de collecte\n");
-    printf("D : Drone\n");
-    printf("R : Robot\n");
-    printf("X : Deux engins\n");
-    printf("? : Dechet detecte\n");
-    printf("\n");
+    // Reecrire au meme endroit pour garder une grille fixe.
+    gotoxy(0, 0);
+    set_color(LIGHTCYAN, BLACK);
+    printf(" ECOBOTS   %-18s  %2d/%d livres   %5d pts   %5d pas\n",
+           titre, jeu->statistiques.totalDeposes, OBJECTIF, jeu->score, jeu->mouvements);
+    fflush(stdout);
+    set_color(LIGHTGRAY, BLACK);
+    afficherGrilleAvecEngins(jeu);
+    afficherInformations(jeu);
+    puts(" # arbre   + station   C centre   ! zone prioritaire   X drone + robot");
+    puts(" M manuel | A automatique | T drone | R ou 1-3 robots | ZQSD ou fleches");
+    puts(" P pause/reprise | B secours a 0% | L quitter | > engin selectionne");
+    printf(" %-74.74s\n", message);
+    fflush(stdout);
 }

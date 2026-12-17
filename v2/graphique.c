@@ -1,3 +1,5 @@
+#include <stdlib.h>
+#include "simulation.h"
 #include <ctype.h>
 #include "raylib.h"
 #include "affichage.h"
@@ -172,6 +174,24 @@ static void dessinerGrille(const Jeu *jeu)
             if ((ligne + colonne) % 2 == 0) herbe = (Color){185, 218, 144, 255};
             DrawRectangle(x, y, TAILLE, TAILLE, herbe);
 
+            // M4-16 : le brouillard assombrit le sol, les reperes restent visibles.
+            if (!jeu->explore[ligne][colonne])
+                DrawRectangle(x,y,TAILLE,TAILLE,(Color){16,56,61,134});
+
+            // La distance vaut au plus une case sur chaque axe, diagonales incluses.
+            if (abs(colonne - jeu->x_drone) <= 1 && abs(ligne - jeu->y_drone) <= 1)
+            {
+                DrawRectangle(x,y,TAILLE,TAILLE,(Color){114,218,250,220});
+                DrawRectangleLines(x,y,TAILLE,TAILLE,(Color){43,138,169,255});
+            }
+
+            // Les coins dores restent visibles meme pendant le scan.
+            if (prioritaire(colonne,ligne))
+            {
+                DrawRectangle(x+2,y+2,12,4,or);
+                DrawRectangle(x+2,y+2,4,12,or);
+            }
+
             int milieuX = x + TAILLE/2;
             int milieuY = y + TAILLE/2;
             switch (jeu->grille[ligne][colonne])
@@ -232,7 +252,15 @@ void afficher(const Jeu *jeu, Ecran ecran)
     if (ecran == VICTOIRE) DrawText("VICTOIRE", 1070, 26, 20, citron);
     dessinerGrille(jeu);
     dessinerPanneau(jeu);
-    DrawText(jeu->message, 20, 659, 20, creme);
-    DrawText("L   Quitter", 1070, 659, 20, menthe);
+    DrawText("Scan", 20, 640, 20, ciel);
+    DrawText("Coin dore : zone prioritaire", 110, 640, 20, or);
+    DrawText("Sol sombre : non explore", 455, 640, 20, menthe);
+    int nb = 0;
+    for (int y = 0; y < LIGNES; y++)
+        for (int x = 0; x < COLONNES; x++)
+            if (jeu->explore[y][x]) nb++;
+    DrawText(TextFormat("Explore : %d / %d",nb,LIGNES*COLONNES),925,640,20,citron);
+    DrawText(TextFormat("%.86s",jeu->message), 20, 675, 20, creme);
+    DrawText("L   Quitter", 1070, 675, 20, menthe);
     EndDrawing();
 }

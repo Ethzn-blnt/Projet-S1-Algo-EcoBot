@@ -103,6 +103,62 @@ static void drone(int x, int y)
     DrawCircle(x, y-4, 3, WHITE);
 }
 
+// M4-15 : la forme et la couleur permettent de distinguer les dechets.
+static void dechet(int x, int y, t_type_dechet type)
+{
+    if (type == TYPE_PAPIER)
+    {
+        DrawRectangle(x-11,y-13,22,26,nuit);
+        DrawRectangle(x-9,y-11,18,22,creme);
+        for (int i = -6; i <= 6; i += 6)
+            DrawRectangle(x-6,y+i,12,2,nuit);
+    }
+    else if (type == TYPE_PLASTIQUE || type == TYPE_VERRE)
+    {
+        Color couleur = ciel;
+        int largeur = 9;
+        if (type == TYPE_VERRE)
+        {
+            couleur = (Color){38,186,118,255};
+            largeur = 7;
+        }
+        DrawRectangle(x-5,y-15,10,12,nuit);
+        DrawRectangle(x-3,y-12,6,9,couleur);
+        DrawRectangle(x-largeur,y-6,2*largeur,20,nuit);
+        DrawRectangle(x-largeur+2,y-4,2*largeur-4,16,couleur);
+        if (type == TYPE_PLASTIQUE) DrawRectangle(x-7,y,14,7,WHITE);
+        else DrawRectangle(x-3,y-2,2,10,creme);
+    }
+}
+
+static void dessinerRobots(const Jeu *jeu)
+{
+    Color teintes[MAX_ROBOTS] = {or, {255,135,121,255}, {188,162,255,255}};
+    int auCentre = 0;
+    for (int i = 0; i < MAX_ROBOTS; i++)
+    {
+        const Robot *r = &jeu->robots[i];
+        if (r->id == 0) continue; // Emplacement inutilise dans le test M4-14.
+        if (r->x_robot == CX && r->y_robot == CY)
+        {
+            // Les robots au depot sont groupes sous le symbole du centre.
+            DrawCircle(GX + CX*TAILLE + 10 + 10*i, GY + CY*TAILLE + 35, 5, nuit);
+            DrawCircle(GX + CX*TAILLE + 10 + 10*i, GY + CY*TAILLE + 35, 3, teintes[i]);
+            auCentre++;
+            continue;
+        }
+        int x = GX + r->x_robot * TAILLE + TAILLE/2;
+        int y = GY + r->y_robot * TAILLE + TAILLE/2;
+        if (jeu->selection == i) DrawRectangleLinesEx((Rectangle){x-20,y-20,40,40},3,nuit);
+        DrawRectangle(x-17,y-9,34,21,nuit);
+        DrawRectangle(x-12,y-14,24,29,nuit);
+        DrawRectangle(x-10,y-12,20,25,teintes[i]);
+        DrawRectangle(x-8,y-10,16,5,nuit);
+        DrawText(TextFormat("%d",r->id),x-5,y-5,18,nuit);
+    }
+    DrawText(TextFormat("Au centre : %d / %d",auCentre,MAX_ROBOTS),600,25,20,citron);
+}
+
 static void dessinerGrille(const Jeu *jeu)
 {
     for (int ligne = 0; ligne < LIGNES; ligne++)
@@ -120,6 +176,9 @@ static void dessinerGrille(const Jeu *jeu)
             int milieuY = y + TAILLE/2;
             switch (jeu->grille[ligne][colonne])
             {
+                case DECHET_DETECTE:
+                    dechet(milieuX, milieuY, jeu->typesDechets[ligne][colonne]);
+                    break;
                 case OBSTACLE: arbre(milieuX, milieuY); break;
                 case STATION: station(milieuX, milieuY); break;
                 case CENTRE_COLLECTE: centre(milieuX, milieuY); break;
@@ -127,6 +186,7 @@ static void dessinerGrille(const Jeu *jeu)
         }
     }
 
+    dessinerRobots(jeu);
     // Le drone est dessine en dernier. Il ne remplace aucune case.
     int px = GX + jeu->x_drone * TAILLE;
     int py = GY + jeu->y_drone * TAILLE;
@@ -141,18 +201,23 @@ static void dessinerPanneau(const Jeu *jeu)
     DrawText(TextFormat("X  %02d", jeu->x_drone), 942, 134, 32, ciel);
     DrawText(TextFormat("Y  %02d", jeu->y_drone), 1062, 134, 32, ciel);
     DrawLine(942, 190, 1168, 190, menthe);
-    DrawText("LEGENDE", 942, 216, 20, menthe);
-    drone(961, 278);
-    DrawText("Drone", 998, 268, 20, creme);
-    arbre(961, 338);
-    DrawText("Arbre", 998, 328, 20, creme);
-    station(961, 398);
-    DrawText("Recharge", 998, 388, 20, creme);
-    centre(961, 458);
-    DrawText("Collecte", 998, 448, 20, creme);
-    DrawLine(942, 505, 1168, 505, menthe);
-    DrawText("TAILLE DE LA GRILLE", 942, 530, 20, menthe);
-    DrawText(TextFormat("%d x %d", COLONNES, LIGNES), 942, 564, 32, citron);
+    DrawText("DECHETS DETECTES", 942, 212, 20, menthe);
+    dechet(961, 263, TYPE_PLASTIQUE);
+    DrawText("Plastique", 998, 253, 20, creme);
+    dechet(961, 309, TYPE_PAPIER);
+    DrawText("Papier", 998, 299, 20, creme);
+    dechet(961, 355, TYPE_VERRE);
+    DrawText("Verre", 998, 345, 20, creme);
+    DrawLine(942, 390, 1168, 390, menthe);
+    DrawText("RESERVE", 942, 410, 20, menthe);
+    drone(961, 464);
+    DrawText("Drone", 998, 454, 20, creme);
+    arbre(961, 506);
+    DrawText("Arbre", 998, 496, 20, creme);
+    station(961, 548);
+    DrawText("Recharge", 998, 538, 20, creme);
+    centre(961, 590);
+    DrawText("Collecte", 998, 580, 20, creme);
 }
 
 void afficher(const Jeu *jeu, Ecran ecran)

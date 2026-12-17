@@ -40,10 +40,46 @@ void attendreImage(void)
     // EndDrawing gere deja l'attente entre deux images.
 }
 
+// M4-18 : le dernier ecran dessine indique quels boutons sont actifs.
+// Les memes rectangles servent au dessin et au test du clic.
+static Ecran ecranAffiche = MENU;
+static const Rectangle manuel = {305, 462, 286, 58};
+static const Rectangle automatique = {619, 462, 286, 58};
+static const Rectangle reprendre = {457, 462, 296, 58};
+static const Rectangle quitter = {500, 537, 210, 40};
+static const Rectangle quitterJeu = {1058, 663, 132, 40};
+static const Rectangle pauseJeu = {848, 14, 132, 40};
+
+static char commandeSouris(Ecran ecran, Vector2 souris)
+{
+    if (ecran == PARTIE)
+    {
+        if (CheckCollisionPointRec(souris, pauseJeu)) return 'P';
+        if (CheckCollisionPointRec(souris, quitterJeu)) return 'L';
+        return 0;
+    }
+
+    if (CheckCollisionPointRec(souris, quitter)) return 'L';
+    if (ecran == PAUSE)
+    {
+        if (CheckCollisionPointRec(souris, reprendre)) return 'P';
+        return 0;
+    }
+
+    if (CheckCollisionPointRec(souris, manuel)) return 'M';
+    if (CheckCollisionPointRec(souris, automatique)) return 'A';
+    return 0;
+}
+
 char lireCommande(void)
 {
     if (WindowShouldClose()) return 'L';
     int touche = GetCharPressed();
+    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+    {
+        char commande = commandeSouris(ecranAffiche, GetMousePosition());
+        if (commande != 0) return commande;
+    }
     if (IsKeyPressed(KEY_UP)) return HAUT;
     if (IsKeyPressed(KEY_DOWN)) return BAS;
     if (IsKeyPressed(KEY_LEFT)) return GAUCHE;
@@ -311,21 +347,101 @@ static void dessinerPanneau(const Jeu *jeu)
     DrawText("H  Maintenir : legende", 942,592,18,menthe);
 }
 
+// M4-18 : centrer chaque texte par rapport au milieu de la fenetre.
+static void centrer(const char *texte, int y, int taille, Color couleur)
+{
+    int x = (LARGEUR - MeasureText(texte, taille)) / 2;
+    DrawText(texte, x, y, taille, couleur);
+}
+
+static void bouton(Rectangle zone, const char *texte, Color fond)
+{
+    if (CheckCollisionPointRec(GetMousePosition(), zone)) fond = creme;
+    DrawRectangleRec(zone, fond);
+    int x = zone.x + (zone.width - MeasureText(texte, 20)) / 2;
+    int y = zone.y + (zone.height - 20) / 2;
+    DrawText(texte, x, y, 20, nuit);
+}
+
+// Le bandeau de la reserve utilise les formes simples de la grille.
+static void paysage(void)
+{
+    DrawRectangleGradientV(225, 96, 760, 202, nuit, (Color){61,136,109,255});
+    DrawCircle(868, 251, 46, or);
+    for (int i = 0; i < 36; i++)
+    {
+        int x = 245 + 20*i;
+        int hauteur = 23 + (i*37)%44;
+        DrawTriangle((Vector2){x+10,298-hauteur}, (Vector2){x-14,298},
+                     (Vector2){x+34,298}, panneau);
+    }
+    for (int i = 0; i < 23; i++)
+        arbre(242 + i*33, 289 - (i*13)%22);
+    DrawRectangle(225, 298, 760, 302, panneau);
+    drone(320, 190);
+    centre(605, 282);
+}
+
+static void dessinerEcran(const Jeu *jeu, Ecran ecran)
+{
+    // La carte reste visible sous un voile sombre.
+    DrawRectangle(0, 0, LARGEUR, HAUTEUR, (Color){4,23,24,195});
+    DrawRectangle(219, 90, 772, 516, nuit);
+    paysage();
+    DrawRectangleLinesEx((Rectangle){225,96,760,504}, 2, menthe);
+
+    if (ecran == MENU)
+    {
+        centrer("RÉSERVE NATURELLE", 127, 20, creme);
+        centrer("EcoBots", 161, 80, citron);
+        centrer(TextFormat("Déposez %d déchets au centre", OBJECTIF), 323, 30, creme);
+        centrer("Le drone repère les déchets. Les robots les rapportent.", 374, 20, menthe);
+        centrer("En automatique, vous gardez le contrôle du drone.", 405, 20, ciel);
+    }
+    else if (ecran == PAUSE)
+    {
+        centrer("ECOBOTS", 130, 20, creme);
+        centrer("Pause", 165, 70, or);
+        centrer(TextFormat("%d / %d déposés     %d points",
+                jeu->statistiques.totalDeposes, OBJECTIF, jeu->score), 320, 28, creme);
+        centrer("Flèches ou ZQSD : déplacer      T : drone      1, 2, 3 : robots", 369, 20, menthe);
+        centrer("M : manuel      A : automatique      H : légende      B : secours", 405, 20, menthe);
+    }
+    else if (ecran == VICTOIRE)
+    {
+        centrer("ECOBOTS", 130, 20, creme);
+        centrer("Mission accomplie !", 174, 48, citron);
+        centrer(TextFormat("%d points", jeu->score), 318, 36, or);
+        centrer(TextFormat("%d déchets déposés     %d ramassés     %d déplacements",
+                jeu->statistiques.totalDeposes, jeu->statistiques.totalRamasses,
+                jeu->mouvements), 370, 20, creme);
+        centrer("Choisissez un mode pour rejouer", 412, 20, menthe);
+    }
+
+    if (ecran == PAUSE)
+        bouton(reprendre, "P   Reprendre", citron);
+    else
+    {
+        bouton(manuel, "M   Manuel", citron);
+        bouton(automatique, "A   Automatique", ciel);
+    }
+    bouton(quitter, "L   Quitter", menthe);
+}
+
 void afficher(const Jeu *jeu, Ecran ecran)
 {
+    ecranAffiche = ecran;
     BeginDrawing();
     ClearBackground(nuit);
     arbre(38, 34);
     DrawText("EcoBots", 66, 16, 36, citron);
-    DrawText("RESERVE NATURELLE", 235, 26, 20, creme);
+    DrawText("RÉSERVE NATURELLE", 235, 26, 20, creme);
     if (ecran == PARTIE)
     {
+        bouton(pauseJeu, "P  Pause", menthe);
         if (jeu->mode == MODE_AUTOMATIQUE) DrawText("AUTOMATIQUE", 1030,25,20,ciel);
         else DrawText("MANUEL", 1100,25,20,ciel);
     }
-    if (ecran == MENU) DrawText("M  Manuel     A  Automatique", 870, 26, 20, citron);
-    if (ecran == PAUSE) DrawText("PAUSE", 1100, 26, 20, or);
-    if (ecran == VICTOIRE) DrawText("VICTOIRE", 1070, 26, 20, citron);
     dessinerGrille(jeu);
     dessinerPanneau(jeu);
     DrawText("Scan", 20, 640, 20, ciel);
@@ -340,6 +456,7 @@ void afficher(const Jeu *jeu, Ecran ecran)
     int taille = 20;
     while (taille > 10 && MeasureText(jeu->message,taille) > 1020) taille--;
     DrawText(jeu->message, 20, 675, taille, creme);
-    DrawText("L   Quitter", 1070, 675, 20, menthe);
+    if (ecran == PARTIE) bouton(quitterJeu, "L  Quitter", menthe);
+    if (ecran != PARTIE) dessinerEcran(jeu, ecran);
     EndDrawing();
 }

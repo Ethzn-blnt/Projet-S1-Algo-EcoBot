@@ -214,7 +214,7 @@ static void dessinerGrille(const Jeu *jeu)
     drone(px + TAILLE/2, py + TAILLE/2);
 }
 
-static void dessinerPanneau(const Jeu *jeu)
+static void dessinerLegende(const Jeu *jeu)
 {
     DrawRectangle(920, 68, 270, 560, panneau);
     DrawText("POSITION DU DRONE", 942, 96, 20, menthe);
@@ -240,6 +240,77 @@ static void dessinerPanneau(const Jeu *jeu)
     DrawText("Collecte", 998, 580, 20, creme);
 }
 
+// M4-17 : meme code couleur que dans la console.
+static void jaugeBatterie(int y, int energie)
+{
+    int pourcent = energie * 100 / ENERGIE;
+    Color couleur = (Color){126, 234, 151, 255};
+    if (pourcent <= 20) couleur = (Color){255, 128, 113, 255};
+    else if (pourcent <= 50) couleur = or;
+
+    // Le fond reste visible meme quand la batterie est vide.
+    int largeur = 226 * pourcent / 100;
+    DrawRectangle(942, y+28, 226, 10, nuit);
+    DrawRectangle(942, y+28, largeur, 10, couleur);
+    const char *texte = TextFormat("%d%%", pourcent);
+    DrawText(texte, 1168 - MeasureText(texte,20), y, 20, couleur);
+}
+
+static void dessinerPanneau(const Jeu *jeu)
+{
+    // Maintenir H pour consulter les symboles de la version precedente.
+    if (IsKeyDown(KEY_H))
+    {
+        dessinerLegende(jeu);
+        return;
+    }
+    const t_statistiques *s = &jeu->statistiques;
+    DrawRectangle(920, 68, 270, 560, panneau);
+    DrawText("SCORE", 942, 89, 20, menthe);
+    const char *score = TextFormat("%d pts", jeu->score);
+    DrawText(score, 1168 - MeasureText(score,28), 83, 28, citron);
+
+    // L'objectif progresse au depot, pas au ramassage.
+    DrawText("Deposes", 942, 129, 20, creme);
+    const char *depot = TextFormat("%d / %d", s->totalDeposes, OBJECTIF);
+    DrawText(depot, 1168 - MeasureText(depot,20), 129, 20, creme);
+    int progression = 226 * s->totalDeposes / OBJECTIF;
+    if (progression > 226) progression = 226;
+    DrawRectangle(942, 157, 226, 10, nuit);
+    DrawRectangle(942, 157, progression, 10, citron);
+    DrawText(TextFormat("Ramasses : %d", s->totalRamasses),942,181,20,menthe);
+    DrawLine(942,215,1168,215,menthe);
+
+    if (jeu->selection == -1) DrawRectangle(926,234,5,39,ciel);
+    DrawText("Drone", 942, 234, 20, ciel);
+    jaugeBatterie(234, jeu->batterieDrone);
+    DrawText(TextFormat("X %02d    Y %02d", jeu->x_drone, jeu->y_drone),942,283,18,menthe);
+
+    for (int i = 0; i < MAX_ROBOTS; i++)
+    {
+        const Robot *r = &jeu->robots[i];
+        if (r->id == 0) continue;
+        int y = 321 + i * 87;
+        if (jeu->selection == i) DrawRectangle(926,y,5,39,citron);
+        DrawText(TextFormat("Robot %d", r->id),942,y,20,creme);
+        jaugeBatterie(y, r->batterie);
+
+        // Une case coloree par dechet transporte.
+        int capacite = r->capacite_max;
+        if (capacite == 0) capacite = CAPACITE_MAX;
+        Color sac = menthe;
+        if (r->nb_dechets == capacite) sac = or;
+        DrawText(TextFormat("Sac %d/%d",r->nb_dechets,capacite),942,y+48,18,sac);
+        for (int k = 0; k < capacite; k++)
+        {
+            Color fond = nuit;
+            if (k < r->nb_dechets) fond = sac;
+            DrawRectangle(1068 + k*20, y+51, 16, 11, fond);
+        }
+    }
+    DrawText("H  Maintenir : legende", 942,592,18,menthe);
+}
+
 void afficher(const Jeu *jeu, Ecran ecran)
 {
     BeginDrawing();
@@ -247,6 +318,11 @@ void afficher(const Jeu *jeu, Ecran ecran)
     arbre(38, 34);
     DrawText("EcoBots", 66, 16, 36, citron);
     DrawText("RESERVE NATURELLE", 235, 26, 20, creme);
+    if (ecran == PARTIE)
+    {
+        if (jeu->mode == MODE_AUTOMATIQUE) DrawText("AUTOMATIQUE", 1030,25,20,ciel);
+        else DrawText("MANUEL", 1100,25,20,ciel);
+    }
     if (ecran == MENU) DrawText("M  Manuel     A  Automatique", 870, 26, 20, citron);
     if (ecran == PAUSE) DrawText("PAUSE", 1100, 26, 20, or);
     if (ecran == VICTOIRE) DrawText("VICTOIRE", 1070, 26, 20, citron);
@@ -260,7 +336,10 @@ void afficher(const Jeu *jeu, Ecran ecran)
         for (int x = 0; x < COLONNES; x++)
             if (jeu->explore[y][x]) nb++;
     DrawText(TextFormat("Explore : %d / %d",nb,LIGNES*COLONNES),925,640,20,citron);
-    DrawText(TextFormat("%.86s",jeu->message), 20, 675, 20, creme);
+    // Le moteur choisit le message. L'interface ajuste sa taille.
+    int taille = 20;
+    while (taille > 10 && MeasureText(jeu->message,taille) > 1020) taille--;
+    DrawText(jeu->message, 20, 675, taille, creme);
     DrawText("L   Quitter", 1070, 675, 20, menthe);
     EndDrawing();
 }

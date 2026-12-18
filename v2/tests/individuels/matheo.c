@@ -16,6 +16,7 @@ static void depart(Jeu *j)
     j->grille[CY][CX]=CENTRE_COLLECTE;
     for(int i=0;i<MAX_ROBOTS;i++) initialiser_robot(&j->robots[i],i+1,CX,CY);
 }
+
 int main(void)
 {
     Jeu j;
@@ -39,6 +40,28 @@ int main(void)
     assert(gerer_robot(&j,0,'Q'));
     assert(j.grille[CY][CX-1]==DECHET_DETECTE && j.robots[0].nb_dechets==5);
     assert(!gerer_robot(&j,1,'Q'));
-    puts("OK Robots : obstacle, detour en 8 pas, trois prises et depots, capacite, collision");
+
+    /* Test bonus zone prioritaire (3,3) : TYPE_PAPIER (15) + bonus (10) = 25 */
+    depart(&j);
+    j.robots[0].x_robot = 3;
+    j.robots[0].y_robot = 3;
+    j.grille[3][3] = DECHET_DETECTE;
+    j.typesDechets[3][3] = TYPE_PAPIER;
+    assert(ramasser_dechet(&j, &j.robots[0]) == 1);
+    assert(j.robots[0].pointsSac == 25);
+
+    /* Test retour automatique quand batterie <= 25% */
+    depart(&j);
+    j.robots[0].x_robot = CX - 2;
+    j.robots[0].y_robot = CY;
+    j.robots[0].batterie = 25;
+    j.robots[1].batterie = 25;
+    j.robots[2].batterie = 25;
+    j.grille[CY][CX - 3] = DECHET_DETECTE;
+    j.typesDechets[CY][CX - 3] = TYPE_VERRE;
+    assert(gerer_flotte_automatique(&j) == 1);
+    assert(j.robots[0].x_robot == CX - 1 && j.robots[0].y_robot == CY);
+
+    puts("OK Robots : obstacle, detour en 8 pas, trois prises et depots, capacite, collision, prioritaire, batterie");
     return 0;
 }

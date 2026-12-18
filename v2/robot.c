@@ -69,8 +69,12 @@ int ramasser_dechet(Jeu *jeu, Robot *robot) {
     if (jeu->grille[y][x] == DECHET_DETECTE) {
         if (verifier_capacite(robot)) {
             t_type_dechet type = jeu->typesDechets[y][x];
+            int points = points_pour_type(type);
+            if(prioritaire(x,y)) {
+                points += 10;
+            }
             robot->nb_dechets++;
-            robot->pointsSac += points_pour_type(type);
+            robot->pointsSac += points;
             jeu->grille[y][x] = CASE_VIDE;
             jeu->typesDechets[y][x] = TYPE_AUCUN;
             jeu->statistiques.totalRamasses++;
@@ -245,7 +249,9 @@ int gerer_flotte_automatique(Jeu *jeu) {
         Robot *robot = &jeu->robots[i];
         char dir = '\0';
 
-        if (!verifier_capacite(robot)) {
+        // retour prioritaire si plein ou batterie en dessous de 25% 
+
+        if (!verifier_capacite(robot) || robot->batterie <= ENERGIE /4) {
             dir = calculer_prochaine_direction(jeu, robot, 1, reserve);
         } else {
             dir = calculer_prochaine_direction(jeu, robot, 0, reserve);

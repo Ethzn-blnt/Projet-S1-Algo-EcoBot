@@ -55,23 +55,41 @@ int deplacerDrone(char grille[LIGNES][COLONNES],
 
 // DETECTION DES DECHETS
 
-void detecterDechets(char grille[LIGNES][COLONNES],
-                     int x_drone, int y_drone)
+int detecterDechets(Jeu *jeu)
 {
-    for (int i = y_drone - 1; i <= y_drone + 1; i++)
+    int nouveaux_detectes = 0;
+
+    for (int i = jeu->y_drone - 1; i <= jeu->y_drone + 1; i++)
     {
-        for (int j = x_drone - 1; j <= x_drone + 1; j++)
+        for (int j = jeu->x_drone - 1; j <= jeu->x_drone + 1; j++)
         {
-            // Verification des limites de la grille
+            // Verification des limites
             if (i >= 0 && i < LIGNES &&
                 j >= 0 && j < COLONNES)
             {
+                // Memorisation de la case exploree
+                jeu->explore[i][j] = 1;
+
                 // Detection du dechet
-                if (grille[i][j] == DECHET)
+                if (jeu->grille[i][j] == DECHET)
                 {
-                    grille[i][j] = DECHET_DETECTE;
+                    jeu->grille[i][j] = DECHET_DETECTE;
+                    nouveaux_detectes++;
+
+                    // Statistiques par type de dechet
+                    t_type_dechet type = jeu->typesDechets[i][j];
+
+                    if (type > TYPE_AUCUN && type < NB_TYPES_DECHETS)
+                    {
+                        jeu->statistiques.detectesParType[type]++;
+                    }
                 }
             }
         }
     }
+
+    // Mise a jour des statistiques globales
+    jeu->statistiques.totalDetectes += nouveaux_detectes;
+
+    return nouveaux_detectes;
 }
